@@ -1,29 +1,33 @@
 from django.shortcuts import render, HttpResponseRedirect
 from joblib import load
 
-model = load(r'C:\Users\LAB9210\Desktop\Techatach_bigdata_nextjs\heart-app\heart_model.pkl')
+model = load(r'D:\SP_PublicAd\AI-oral-cancer-prediction\AI-predicting-oral-cancer-using-random-forest\project\modelAI\oral_cancer_model.pkl')
 
 def predictor(request):
     if request.method == 'POST':
-        age = request.POST['age']
-        currentSmoker = request.POST['currentSmoker']
-        cigsPerDay = request.POST['cigsPerDay']
-        BPMeds = request.POST['BPMeds']
-        prevalentHyp = request.POST['prevalentHyp']
-        diabetes = request.POST['diabetes']
-        totChol = request.POST['totChol']
-        sysBP = request.POST['sysBP']
-        diaBP = request.POST['diaBP']
-        BMI = request.POST['BMI']
-        heartRate = request.POST['heartRate']
-        glucose = request.POST['glucose']
-        Gender_ = request.POST['Gender_']
-        education_ = request.POST['education_']
-        prevalentStroke_ = request.POST['prevalentStroke_']
+        Age = request.POST['Age']
+        Gender = request.POST['Gender']
+        Tobacco = request.POST['Tobacco']
+        Alcohol = request.POST['Alcohol']
+        HPV = request.POST['HPV']
+        BetelUse = request.POST['BetelUse']
+        ChronicSun = request.POST['ChronicSun']
+        PoorOral = request.POST['PoorOral']
+        Diet = request.POST['Diet']
+        FamilyHistoryCancer = request.POST['FamilyHistoryCancer']
+        CompromisedImmune = request.POST['CompromisedImmune']
+        OralLesions = request.POST['OralLesions']
+        Bleeding = request.POST['Bleeding']
+        DifficultySwallowing = request.POST['DifficultySwallowing']
+        PatchesMouth = request.POST['PatchesMouth']
+        TumorSize = request.POST['TumorSize']
+        CancerStage = request.POST['CancerStage']
+        TreatmentType = request.POST['TreatmentType']
+        SurvivalRate = request.POST['SurvivalRate']
+        CostTreatment = request.POST['CostTreatment']        
+        EconomicBurden = request.POST['EconomicBurden']
+        EarlyDiagnosis = request.POST['EarlyDiagnosis']
 
-        y_pred = model.predict([[age,currentSmoker,cigsPerDay,BPMeds,prevalentHyp,diabetes,totChol,sysBP,diaBP,BMI,heartRate,glucose,Gender_,education_,prevalentStroke_]]) 
+        y_pred = model.predict([[Age, Gender, Tobacco, Alcohol, HPV,BetelUse, ChronicSun, PoorOral, Diet, FamilyHistoryCancer,CompromisedImmune, OralLesions, Bleeding, DifficultySwallowing, PatchesMouth, TumorSize, CancerStage, TreatmentType, SurvivalRate, CostTreatment, EconomicBurden, EarlyDiagnosis]]) 
         return render(request, 'result.html', {'result':y_pred})
     return render(request, 'form.html')
-
-# def index(request):
-#     return render(request, 'index.html')
